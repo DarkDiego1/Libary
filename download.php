@@ -1,11 +1,5 @@
 <?php
-    session_start();
     require_once __DIR__ . "/conection.php";
-
-    if(!isset($_SESSION["id"])){
-        header("Location: login.php");
-        exit();
-    }
 
     $con = conection();
     $id = (int) ($_GET["id"] ?? 0);

@@ -2,11 +2,6 @@
     session_start();
     require_once __DIR__ . "/conection.php";
 
-    if(!isset($_SESSION["id"])){
-        header("Location: login.php");
-        exit();
-    }
-
     $con = conection();
 
     $sql = "SELECT a.ID, a.Nombre, a.fecha, u.Nombre AS autor FROM archivos a INNER JOIN users u ON a.user_id = u.ID ORDER BY a.ID DESC";
@@ -33,7 +28,7 @@
     <?php ui_backdrop(); ?>
 
     <main class="box wide">
-        <?php ui_header("Archivos", "Documentos PDF almacenados."); ?>
+        <?php ui_header("Archivos", "Documentos PDF disponibles para todo público."); ?>
 
         <?php if(isset($_GET["ok"])): ?>
             <div class="ok" role="status">Archivo subido correctamente</div>
@@ -191,20 +186,13 @@
         </div>
 
         <div class="footer-row footer-between">
-            <a class="btn btn-ink btn-sm" href="index.php">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M15 18l-6-6 6-6"/>
-                </svg>
-                Regresar
-            </a>
-            <a class="btn btn-crimson btn-sm" href="logout.php">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                    <polyline points="16 17 21 12 16 7"/>
-                    <line x1="21" y1="12" x2="9" y2="12"/>
-                </svg>
-                Cerrar sesión
-            </a>
+            <?php if(isset($_SESSION["id"])): ?>
+                <p><?= htmlspecialchars($_SESSION["name"], ENT_QUOTES, 'UTF-8') ?></p>
+                <a class="btn btn-crimson btn-sm" href="logout.php">Cerrar sesión</a>
+            <?php else: ?>
+                <a class="btn btn-ink btn-sm" href="login.php">Iniciar sesión</a>
+                <a class="btn btn-secondary btn-sm" href="register.php">Registrarse</a>
+            <?php endif; ?>
         </div>
     </main>
 

@@ -38,6 +38,7 @@
 
         <div class="footer-row">
             <p>¿No tienes cuenta? <a href="register.php">Regístrate</a></p>
+            <p><a href="files.php">Ver archivos sin iniciar sesión</a></p>
         </div>
     </form>
 

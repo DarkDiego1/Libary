@@ -65,6 +65,7 @@
 
         <div class="footer-row">
             <p>¿Ya tienes cuenta? <a href="login.php">Inicia sesión</a></p>
+            <p><a href="files.php">Ver archivos sin iniciar sesión</a></p>
         </div>
     </form>
 

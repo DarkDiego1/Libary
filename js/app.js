@@ -57,7 +57,7 @@
     const noMatchBox = document.getElementById('archive-no-match');
 
     if (listView && gridView) {
-        const storageKey = 'berk_files_view';
+        const storageKey = 'files_view';
         let currentView = 'list';
 
         try {
