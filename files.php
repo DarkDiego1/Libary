@@ -87,7 +87,6 @@
                     </div>
                 </div>
 
-                <!-- Vista de lista -->
                 <div class="table-wrap" id="view-list">
                     <table>
                         <thead>
@@ -100,14 +99,43 @@
                         </thead>
                         <tbody>
                             <?php foreach($files as $row):
+                                $id = (int) $row["ID"];
+                                $safeName = htmlspecialchars($row["Nombre"], ENT_QUOTES, 'UTF-8');
+                                $safeAuthor = htmlspecialchars($row["autor"], ENT_QUOTES, 'UTF-8');
+                                $formattedDate = date("d/m/Y H:i", strtotime($row["fecha"]));
                                 $searchKey = strtolower($row["Nombre"] . " " . $row["autor"]);
                             ?>
                                 <tr data-search="<?= htmlspecialchars($searchKey, ENT_QUOTES, 'UTF-8') ?>">
-                                    <td class="file-name"><?= htmlspecialchars($row["Nombre"]) ?></td>
-                                    <td><?= htmlspecialchars($row["autor"]) ?></td>
-                                    <td class="date-cell"><?= date("d/m/Y H:i", strtotime($row["fecha"])) ?></td>
+                                    <td class="file-name">
+                                        <button
+                                            type="button"
+                                            class="file-link js-preview"
+                                            data-id="<?= $id ?>"
+                                            data-name="<?= $safeName ?>"
+                                            data-author="<?= $safeAuthor ?>"
+                                            data-date="<?= $formattedDate ?>"
+                                        ><?= $safeName ?></button>
+                                    </td>
+                                    <td><?= $safeAuthor ?></td>
+                                    <td class="date-cell"><?= $formattedDate ?></td>
                                     <td class="action-cell">
-                                        <a class="btn btn-secondary btn-sm" href="download.php?id=<?= (int) $row["ID"] ?>">Descargar</a>
+                                        <div class="action-group">
+                                            <button
+                                                type="button"
+                                                class="btn btn-secondary btn-sm js-preview"
+                                                data-id="<?= $id ?>"
+                                                data-name="<?= $safeName ?>"
+                                                data-author="<?= $safeAuthor ?>"
+                                                data-date="<?= $formattedDate ?>"
+                                            >
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                                    <circle cx="12" cy="12" r="3"/>
+                                                </svg>
+                                                Vista previa
+                                            </button>
+                                            <a class="btn btn-sm" href="download.php?id=<?= $id ?>">Descargar</a>
+                                        </div>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
@@ -115,24 +143,42 @@
                     </table>
                 </div>
 
-                <!-- Vista de cuadros -->
                 <div class="files-grid is-hidden" id="view-grid">
                     <?php foreach($files as $row):
+                        $id = (int) $row["ID"];
+                        $safeName = htmlspecialchars($row["Nombre"], ENT_QUOTES, 'UTF-8');
+                        $safeAuthor = htmlspecialchars($row["autor"], ENT_QUOTES, 'UTF-8');
+                        $formattedDate = date("d/m/Y H:i", strtotime($row["fecha"]));
                         $searchKey = strtolower($row["Nombre"] . " " . $row["autor"]);
                     ?>
                         <article class="file-card" data-search="<?= htmlspecialchars($searchKey, ENT_QUOTES, 'UTF-8') ?>">
                             <div class="file-card-top">
                                 <span class="pdf-badge" aria-hidden="true">PDF</span>
                                 <div class="file-card-info">
-                                    <div class="file-card-title"><?= htmlspecialchars($row["Nombre"]) ?></div>
+                                    <button
+                                        type="button"
+                                        class="file-link file-card-title js-preview"
+                                        data-id="<?= $id ?>"
+                                        data-name="<?= $safeName ?>"
+                                        data-author="<?= $safeAuthor ?>"
+                                        data-date="<?= $formattedDate ?>"
+                                    ><?= $safeName ?></button>
                                     <div class="file-card-meta">
-                                        <span><?= htmlspecialchars($row["autor"]) ?></span>
-                                        <span><?= date("d/m/Y H:i", strtotime($row["fecha"])) ?></span>
+                                        <span><?= $safeAuthor ?></span>
+                                        <span><?= $formattedDate ?></span>
                                     </div>
                                 </div>
                             </div>
                             <div class="file-card-footer">
-                                <a class="btn btn-secondary btn-sm" href="download.php?id=<?= (int) $row["ID"] ?>">Descargar</a>
+                                <button
+                                    type="button"
+                                    class="btn btn-secondary btn-sm js-preview"
+                                    data-id="<?= $id ?>"
+                                    data-name="<?= $safeName ?>"
+                                    data-author="<?= $safeAuthor ?>"
+                                    data-date="<?= $formattedDate ?>"
+                                >Vista previa</button>
+                                <a class="btn btn-sm" href="download.php?id=<?= $id ?>">Descargar</a>
                             </div>
                         </article>
                     <?php endforeach; ?>
@@ -161,6 +207,35 @@
             </a>
         </div>
     </main>
+
+    <div class="modal-overlay is-hidden" id="pdf-preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+        <div class="preview-modal">
+            <div class="preview-header">
+                <div class="preview-heading">
+                    <h2 id="preview-title">Vista previa</h2>
+                    <p class="preview-meta" id="preview-meta"></p>
+                </div>
+                <button type="button" class="preview-close" id="preview-close" aria-label="Cerrar vista previa">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="preview-body">
+                <iframe class="preview-frame" id="preview-frame" title="Vista previa del documento PDF" src="about:blank"></iframe>
+            </div>
+
+            <div class="preview-footer">
+                <button type="button" class="btn btn-ink btn-sm" id="preview-cancel">Cerrar</button>
+                <div class="preview-footer-actions">
+                    <a class="btn btn-secondary btn-sm" id="preview-open-tab" href="#" target="_blank" rel="noopener">Abrir aparte</a>
+                    <a class="btn btn-sm" id="preview-download" href="#">Descargar PDF</a>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <?php ui_scripts(); ?>
 </body>

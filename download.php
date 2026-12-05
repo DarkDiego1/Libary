@@ -24,9 +24,12 @@
     }
 
     $name = str_replace(['"', "\r", "\n"], "", $row["Nombre"]);
+    $isPreview = isset($_GET["preview"]) && $_GET["preview"] === "1";
+    $disposition = $isPreview ? "inline" : "attachment";
 
     header("Content-Type: application/pdf");
-    header('Content-Disposition: attachment; filename="' . $name . '"');
+    header("X-Content-Type-Options: nosniff");
+    header('Content-Disposition: ' . $disposition . '; filename="' . $name . '"');
     header("Content-Length: " . filesize($path));
     readfile($path);
     exit();

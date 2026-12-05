@@ -1,7 +1,6 @@
 (function () {
     'use strict';
 
-    /* PDF Dropzone */
     const dropzone = document.getElementById('pdf-dropzone');
     const fileInput = document.getElementById('pdf');
     const fileTitle = document.getElementById('dropzone-title');
@@ -50,7 +49,6 @@
         });
     }
 
-    /* Files View Switcher (Lista / Cuadros) & Live Search */
     const listView = document.getElementById('view-list');
     const gridView = document.getElementById('view-grid');
     const viewButtons = Array.from(document.querySelectorAll('[data-view]'));
@@ -130,5 +128,77 @@
         }
 
         applyView(currentView);
+    }
+
+    const modal = document.getElementById('pdf-preview-modal');
+    const previewTitle = document.getElementById('preview-title');
+    const previewMeta = document.getElementById('preview-meta');
+    const previewFrame = document.getElementById('preview-frame');
+    const previewDownload = document.getElementById('preview-download');
+    const previewOpenTab = document.getElementById('preview-open-tab');
+    const previewClose = document.getElementById('preview-close');
+    const previewCancel = document.getElementById('preview-cancel');
+
+    if (modal && previewFrame) {
+        let lastTrigger = null;
+
+        function openPreview(trigger) {
+            const id = trigger.getAttribute('data-id');
+            if (!id) return;
+
+            const name = trigger.getAttribute('data-name') || 'Documento PDF';
+            const author = trigger.getAttribute('data-author') || '';
+            const date = trigger.getAttribute('data-date') || '';
+
+            const encodedId = encodeURIComponent(id);
+            const downloadUrl = `download.php?id=${encodedId}`;
+            const inlineUrl = `download.php?id=${encodedId}&preview=1`;
+
+            lastTrigger = trigger;
+            if (previewTitle) previewTitle.textContent = name;
+            if (previewMeta) {
+                previewMeta.textContent = [author ? `Subido por ${author}` : '', date].filter(Boolean).join(' · ');
+            }
+            if (previewDownload) previewDownload.setAttribute('href', downloadUrl);
+            if (previewOpenTab) previewOpenTab.setAttribute('href', inlineUrl);
+
+            previewFrame.src = `${inlineUrl}#view=FitH`;
+            modal.classList.remove('is-hidden');
+            document.body.classList.add('modal-open');
+
+            if (previewClose) previewClose.focus();
+        }
+
+        function closePreview() {
+            if (modal.classList.contains('is-hidden')) return;
+            modal.classList.add('is-hidden');
+            document.body.classList.remove('modal-open');
+            previewFrame.src = 'about:blank';
+            if (lastTrigger && typeof lastTrigger.focus === 'function') {
+                lastTrigger.focus();
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('.js-preview');
+            if (trigger) {
+                openPreview(trigger);
+            }
+        });
+
+        if (previewClose) previewClose.addEventListener('click', closePreview);
+        if (previewCancel) previewCancel.addEventListener('click', closePreview);
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closePreview();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePreview();
+            }
+        });
     }
 })();

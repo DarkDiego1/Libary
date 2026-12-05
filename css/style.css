@@ -1,7 +1,3 @@
-/* ==========================================================================
-   Clean Light Document Theme — Hiccup's Sketchbook / Berk Edition
-   ========================================================================== */
-
 :root {
     --bg-page: #ede7da;
     --bg-card: #fcf9f2;
@@ -15,7 +11,6 @@
     --text-secondary: #43474f;
     --text-muted: #6c6a64;
 
-    /* HTTYD Palette: Night Fury Ink, Toothless Emerald, Prosthetic Tail Crimson */
     --ink: #1b1f24;
     --ink-hover: #292f37;
     --emerald: #237352;
@@ -78,10 +73,6 @@ body.page-wide {
     padding: 24px 28px 32px;
 }
 
-/* ==========================================================================
-   Subtle Map / Sketchbook Background Watermarks
-   ========================================================================== */
-
 .berk-watermark {
     position: fixed;
     inset: 0;
@@ -111,10 +102,6 @@ body.page-wide {
     opacity: 0.095;
 }
 
-/* ==========================================================================
-   Centered Sketchbook Folio Card (.box / .box.wide)
-   ========================================================================== */
-
 .box {
     position: relative;
     width: 100%;
@@ -133,7 +120,6 @@ body.page-wide {
         inset 0 0 0 4px rgba(221, 211, 192, 0.25);
 }
 
-/* Subtle crimson tail-fin notch along top-right border */
 .box::before {
     content: "";
     position: absolute;
@@ -149,10 +135,6 @@ body.page-wide {
     min-height: calc(100vh - 56px);
     padding: 32px 34px 28px;
 }
-
-/* ==========================================================================
-   Header & Night Fury Prosthetic Tail-Fin Emblem
-   ========================================================================== */
 
 .page-header {
     display: flex;
@@ -215,10 +197,6 @@ h1 {
     text-align: left;
 }
 
-/* ==========================================================================
-   Form Controls
-   ========================================================================== */
-
 .field {
     display: flex;
     flex-direction: column;
@@ -266,10 +244,6 @@ input:focus {
     border-color: var(--emerald);
     box-shadow: 0 0 0 3px var(--emerald-ring);
 }
-
-/* ==========================================================================
-   File Dropzone
-   ========================================================================== */
 
 .dropzone {
     position: relative;
@@ -333,10 +307,6 @@ input:focus {
     color: var(--ok-text);
 }
 
-/* ==========================================================================
-   Buttons
-   ========================================================================== */
-
 button,
 .btn {
     display: inline-flex;
@@ -384,7 +354,6 @@ a:focus-visible {
     color: var(--emerald-hover);
 }
 
-/* Pronounced Negro (Night Fury Ink) & Guinda (Crimson) Buttons */
 .btn-ink {
     background: var(--ink);
     color: #fcf9f2;
@@ -417,10 +386,6 @@ a:focus-visible {
     font-size: 0.8125rem;
     border-radius: var(--radius-sm);
 }
-
-/* ==========================================================================
-   Dashboard Menu List (index.php)
-   ========================================================================== */
 
 .menu-list {
     display: flex;
@@ -481,10 +446,6 @@ a:focus-visible {
     color: var(--emerald);
 }
 
-/* ==========================================================================
-   Files Toolbar & Table (files.php)
-   ========================================================================== */
-
 .toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -521,7 +482,6 @@ a:focus-visible {
     flex-wrap: wrap;
 }
 
-/* View Switcher (Lista / Cuadros) */
 .view-toggle {
     display: inline-flex;
     align-items: center;
@@ -580,7 +540,6 @@ a:focus-visible {
     flex-direction: column;
 }
 
-/* Grid View (Cuadros) */
 .files-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -654,12 +613,175 @@ a:focus-visible {
 .file-card-footer {
     padding-top: 10px;
     border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: flex-end;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
 }
 
 .file-card-footer .btn {
     width: 100%;
+}
+
+.action-group {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.file-link {
+    width: auto;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: inherit;
+    font-weight: 500;
+    text-align: left;
+    justify-content: flex-start;
+    cursor: pointer;
+}
+
+.file-link:hover {
+    background: transparent;
+    color: var(--emerald);
+    text-decoration: underline;
+}
+
+.file-link.file-card-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(20, 22, 26, 0.58);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.preview-modal {
+    position: relative;
+    width: 100%;
+    max-width: 860px;
+    height: min(86vh, 820px);
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-top: 3px solid var(--ink);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 60px rgba(20, 22, 26, 0.32);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.preview-modal::before {
+    content: "";
+    position: absolute;
+    top: -3px;
+    right: 24px;
+    width: 44px;
+    height: 3px;
+    background: var(--crimson);
+}
+
+.preview-header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-subtle);
+}
+
+.preview-heading {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.preview-heading h2 {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    word-break: break-word;
+    line-height: 1.3;
+}
+
+.preview-meta {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-align: left;
+}
+
+.preview-close {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    flex-shrink: 0;
+    background: #ffffff;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+}
+
+.preview-close:hover {
+    background: var(--bg-hover);
+    color: var(--crimson);
+    border-color: var(--crimson);
+}
+
+.preview-body {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    background: #e9e3d7;
+}
+
+.preview-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #ffffff;
+}
+
+.preview-footer {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 20px;
+    border-top: 1px solid var(--border);
+    background: var(--bg-card);
+    flex-wrap: wrap;
+}
+
+.preview-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
 .is-hidden {
@@ -750,10 +872,6 @@ tbody tr:hover {
     gap: 12px;
 }
 
-/* ==========================================================================
-   Alerts (.err / .ok)
-   ========================================================================== */
-
 .err,
 .ok {
     padding: 9px 12px;
@@ -773,10 +891,6 @@ tbody tr:hover {
     border: 1px solid var(--ok-border);
     color: var(--ok-text);
 }
-
-/* ==========================================================================
-   Links & Footer
-   ========================================================================== */
 
 p {
     text-align: center;
@@ -829,10 +943,6 @@ a:hover {
     color: var(--crimson);
 }
 
-/* ==========================================================================
-   Responsive
-   ========================================================================== */
-
 @media (max-width: 640px) {
     body,
     body.page-wide {
@@ -865,6 +975,28 @@ a:hover {
     }
 
     .footer-row.footer-between .btn {
+        width: 100%;
+    }
+
+    .modal-overlay {
+        padding: 10px;
+    }
+
+    .preview-modal {
+        height: 90vh;
+    }
+
+    .preview-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .preview-footer-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .preview-footer .btn {
         width: 100%;
     }
 
